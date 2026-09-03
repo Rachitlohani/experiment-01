@@ -1,4 +1,4 @@
-# FREIGHT.COMPANY
+# <no name for privacy>
 
 A clickable investor prototype based on the supplied product roadmap and shipper brief.
 

@@ -6,7 +6,7 @@ import { createDevServer } from '../scripts/serve.mjs';
 
 function get(port, path) {
   return new Promise((resolve, reject) => {
-    const req = request({ hostname: '127.0.0.1', port, path }, res => {
+    const req = request({ hostname: '127.0.0.1', port, path, headers:{Authorization:'Basic '+Buffer.from('test-reader:test-secret').toString('base64')} }, res => {
       let body = '';
       res.setEncoding('utf8');
       res.on('data', chunk => { body += chunk; });
@@ -19,7 +19,7 @@ function get(port, path) {
 }
 
 test('local dev server serves the app and protects paths outside public', async t => {
-  const server = createDevServer();
+  const server = createDevServer({DEMO_USERNAME:'test-reader',DEMO_PASSWORD:'test-secret'});
   t.after(() => new Promise((resolve, reject) => server.close(error => error ? reject(error) : resolve())));
   server.listen(0, '127.0.0.1');
   await once(server, 'listening');
@@ -30,6 +30,12 @@ test('local dev server serves the app and protects paths outside public', async 
     ['/app.js', 'text/javascript', "import { icon }"],
     ['/styles.css', 'text/css', '@import'],
     ['/roadmap.js', 'text/javascript', 'roadmapView'],
+    ['/diagram.js', 'text/javascript', 'architectureView'],
+    ['/benefits.js', 'text/javascript', 'benefitWallet'],
+    ['/shipper.js', 'text/javascript', 'shipperResults'],
+    ['/system.js', 'text/javascript', 'systemLayers'],
+    ['/planning.js', 'text/javascript', 'lovableWeek'],
+    ['/expansion.css', 'text/css', '.system-node'],
     ['/favicon.svg', 'image/svg+xml', '<svg'],
     ['/app.js?v=1', 'text/javascript', "import { icon }"],
   ]) {

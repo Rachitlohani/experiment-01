@@ -1,7 +1,8 @@
 import { initialLoads, lanes, carriers } from './data.js';
+import { freshBenefits, restoreBenefits } from './benefits.js';
 export const VERSION = 1;
 export function freshState() {
-  return { version: VERSION, loads: structuredClone(initialLoads), shares: Object.fromEntries(lanes.map(l => [l.id, l.share])), paused: false, autoBooking: false, activity: [], view: 'shipper' };
+  return { version: VERSION, loads: structuredClone(initialLoads), shares: Object.fromEntries(lanes.map(l => [l.id, l.share])), paused: false, autoBooking: false, activity: [], benefits: freshBenefits(), view: 'shipper' };
 }
 export const laneFor = load => lanes.find(l => l.id === load.lane);
 export const carrierFor = load => carriers.find(c => c.id === load.carrierId);
@@ -65,7 +66,7 @@ export function safeRestore(value) {
     for (const lane of lanes) if (!Number.isInteger(parsed.shares[lane.id]) || parsed.shares[lane.id] < 0 || parsed.shares[lane.id] > 100) return freshState();
     const base=freshState();
     const allowedDocs=['Rate confirmation','Bill of lading','Proof of delivery','Carrier invoice'];
-    return { ...base, paused:parsed.paused, autoBooking:parsed.autoBooking===true, shares:{...parsed.shares}, loads:base.loads.map(seed=>{
+    return { ...base, benefits:restoreBenefits(parsed.benefits), paused:parsed.paused, autoBooking:parsed.autoBooking===true, shares:{...parsed.shares}, loads:base.loads.map(seed=>{
       const saved=parsed.loads.find(l=>l.id===seed.id);
       return {...seed,status:saved.status,carrierId:saved.carrierId||null,rate:saved.rate,
         issue:['Tracking gap','Carrier blocked'].includes(saved.issue)?saved.issue:null,

@@ -86,7 +86,7 @@ These services are a proposed production design; this commit does not provision 
 
 ## Benefits model
 
-Inspired by [Mudflap's fuel-card product](https://www.mudflapinc.com/fuel-card), not affiliated with it. All station prices, limits and merchant offers are invented.
+ All station prices, limits and merchant offers are invented.
 
 Fuel discounts and credit are separate. Live credit needs issuer/funding approval, underwriting, limits, fraud controls, provider reconciliation and disputes. Optional benefits never control freight eligibility. Phase 4 introduces benefit concepts, Phase 5 gates an approved fuel-credit pilot, and Phase 6 exercises edge cases.
 

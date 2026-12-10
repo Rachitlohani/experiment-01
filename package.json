@@ -14,6 +14,6 @@
     "dev": "node scripts/serve.mjs"
   },
   "dependencies": {
-    "@vercel/functions": "3.9.5"
+    "@vercel/functions": "3.13.0"
   }
 }
